@@ -1,0 +1,63 @@
+import tkinter as tk
+from tkinter import messagebox
+colors = ["#FF4C4C", "#FF9933", "#FFEB3B", "#4CAF50",
+          "#2196F3", "#3F51B5", "#9C27B0"]
+
+color_index = 0
+
+def glow_widgets():
+    global color_index
+    color = colors[color_index]
+    title_label.config(fg=color)
+    inch_label.config(fg=color)
+    result_label.config(fg=color)
+    convert_button.config(bg=color)
+    color_index = (color_index + 1) % len(colors)
+    root.after(300, glow_widgets)
+
+def convert_length():
+    try:
+        inches = float(inch_entry.get())
+    except:
+        messagebox.showerror("Error", "Enter a valid number.")
+        return
+
+    cm = inches * 2.54
+    result_label.config(text=f"Length in cm: {cm:.2f}")
+
+root = tk.Tk()
+root.title("Length Converter App")
+root.geometry("400x400")
+root.configure(bg="#111111")  
+
+title_label = tk.Label(root, text="Inch → Centimeter Converter",
+                       font=("Arial", 16, "bold"),
+                       bg="#111111", fg="white")
+title_label.pack(pady=20)
+
+
+frame = tk.Frame(root, bg="#111111")
+frame.pack(pady=10)
+
+inch_label = tk.Label(frame, text="Enter length (inches):",
+                      font=("Arial", 12),
+                      bg="#111111", fg="white")
+inch_label.grid(row=0, column=0, padx=10, pady=5)
+
+inch_entry = tk.Entry(frame, bg="#222222", fg="white",
+                      insertbackground="white")
+inch_entry.grid(row=0, column=1, padx=10, pady=5)
+
+convert_button = tk.Button(root, text="Convert",
+                           command=convert_length,
+                           bg="#444444", fg="white",
+                           font=("Arial", 12))
+convert_button.pack(pady=15)
+
+result_label = tk.Label(root, text="Length in cm: ",
+                        font=("Arial", 14),
+                        bg="#111111", fg="white")
+result_label.pack(pady=10)
+
+glow_widgets()
+root.mainloop()
